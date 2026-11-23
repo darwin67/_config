@@ -18,7 +18,6 @@ let
       keys = {
         ollama-api-key = "OLLAMA_API_KEY";
         deepseek-api-key = "DEEPSEEK_API_KEY";
-        opencode-go-api-key = "OPENCODE_GO_API_KEY";
       };
       exports = lib.concatStringsSep " " (
         lib.mapAttrsToList (
