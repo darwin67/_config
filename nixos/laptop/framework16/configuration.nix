@@ -110,7 +110,6 @@
         # API keys read by the ai-usagebar wrapper in nixos/common/desktop/pkg.nix.
         "ollama-api-key"
         "deepseek-api-key"
-        "opencode-go-api-key" # OpenCode service account key with Usage: Read only
       ]
       (_: {
         sopsFile = ./secrets.enc.yaml;

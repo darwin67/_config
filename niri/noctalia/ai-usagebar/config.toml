@@ -31,12 +31,6 @@ codex_auth_path = "~/.codex/auth.json"
 label = "backup"
 codex_auth_path = "~/.codex-work/auth.json"
 
-# An OpenCode service account key limited to Usage: Read. It takes precedence
-# over the OpenCode CLI login in ~/.local/share/opencode/auth.json.
-[opencode-go]
-enabled = true
-api_key_env = "OPENCODE_GO_API_KEY"
-
 [ollama]
 enabled = true
 api_key_env = "OLLAMA_API_KEY"
