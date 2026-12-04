@@ -46,6 +46,17 @@
   networking = {
     networkmanager.enable = lib.mkForce false;
     useDHCP = lib.mkForce false;
+
+    # Prefer IPv4 while this host's IPv6 connectivity is unreliable.
+    # Any explicit precedence replaces glibc's table, so retain all defaults
+    # except for raising IPv4-mapped addresses from 10 to 100.
+    getaddrinfo.precedence = {
+      "::1/128" = 50;
+      "::/0" = 40;
+      "2002::/16" = 30;
+      "::/96" = 20;
+      "::ffff:0:0/96" = 100;
+    };
   };
 
   services.resolved.enable = true;
