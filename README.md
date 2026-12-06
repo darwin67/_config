@@ -4,6 +4,10 @@ Settings that are shared across computers.
 
 ## NixOS setup
 
+For the staged Debian-to-NixOS desktop migration, see the
+[Surface Laptop Go runbook](nixos/laptop/surfacepro/README.md).
+Do not use the homelab server installer for this desktop target.
+
 ```sh
 # back it up
 sudo mv /etc/nixos /etc/nixos.old

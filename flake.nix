@@ -8,6 +8,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    disko = {
+      url = "github:nix-community/disko/latest";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.0.0";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -203,6 +208,10 @@
           modules = [ ./nixos/desktop/sophie/configuration.nix ];
         };
 
+        surfacepro = mkLinuxSystem {
+          modules = [ ./nixos/laptop/surfacepro/configuration.nix ];
+        };
+
         framework16 = mkLinuxSystem {
           modules = [ ./nixos/laptop/framework16/configuration.nix ];
           additionalFiles = {
@@ -238,6 +247,7 @@
       # Linux setup
       nixosConfigurations = {
         sophie = nixpkgs.lib.nixosSystem (hosts.sophie);
+        surfacepro = nixpkgs.lib.nixosSystem (hosts.surfacepro);
         framework16 = nixpkgs.lib.nixosSystem (hosts.framework16);
       };
 
@@ -274,6 +284,7 @@
                   (with pkgs; [
                     sops
                     age
+                    nixos-anywhere
                     yamllint
                     yaml-language-server
                   ])
